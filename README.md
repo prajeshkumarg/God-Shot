@@ -35,36 +35,7 @@ https://github.com/user-attachments/assets/ef83a464-8cdf-41c6-8862-ac64c155a5ef
 
 ## System overview
 
-```mermaid
-flowchart TD
-    subgraph understand["Step 1: Map the shot"]
-        direction LR
-        clip["Original shot"] --> ingest["Ingest<br/>Files API + ffmpeg"]
-        ingest --> extract["Scene map<br/>Gemini 4 Argon"]
-    end
-
-    subgraph loop["Step 2: Verify and correct"]
-        direction LR
-        checks["Geometric checks<br/>Python"] --> verify["Verify on frames<br/>Decision 1"]
-        verify --> correct["Repair map<br/>Gemini 4 Argon"]
-        correct --> gate{"Better?"}
-        gate -- "yes" --> checks
-    end
-
-    subgraph review["Step 3: Review and edit"]
-        direction LR
-        output["Map + 9:16 reel<br/>Pillow + ffmpeg"] --> editor["Web map editor<br/>FastAPI + HTML/JS"]
-        editor --> rerender["Instant re-render"]
-    end
-
-    subgraph shoot["Step 4: Re-shoot and verify"]
-        direction LR
-        reshoot["Generate takes<br/>Gemini Omni"] --> score["Score takes<br/>Decision 1 + Hydrogen"]
-        score --> best["Best labeled take"]
-    end
-
-    understand --> loop --> review --> shoot
-```
+![God Shot architecture: Gemini 4 Argon turns a short clip into a map of the room, people and camera. Code writes questions from the map, Decision 1 answers them from real frames, and Argon repairs what failed, for up to three rounds. You move the camera in the editor. A 3D guide video shows the new angle, Omni generates takes, and each take is scored before the best one is kept.](docs/architecture.svg)
 
 ### Which model does what
 
